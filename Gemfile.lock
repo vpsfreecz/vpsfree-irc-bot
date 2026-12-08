@@ -25,7 +25,7 @@ GEM
     connection_pool (3.0.3)
     diff-lcs (1.6.2)
     domain_name (0.7.20261117)
-    drb (2.2.3)
+    drb (2.3.0)
     grinch (1.1.0)
     haveapi-client (0.26.5)
       activesupport (>= 7.0)
@@ -98,7 +98,7 @@ GEM
       netrc (~> 0.8)
     reverse_markdown (3.1.0)
       nokogiri
-    rexml (3.4.5)
+    rexml (3.4.6)
     rinku (2.0.6)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
@@ -194,7 +194,7 @@ CHECKSUMS
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   domain_name (0.7.20261117) sha256=13f6a6cc6190892a75041b606d90bfb358ecbd869c1099fdd57b83b11d79269e
-  drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
+  drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
   grinch (1.1.0) sha256=4d52599c6de995c14dfe73fad208c6aa45201465ff0ddf6ed522635648572245
   haveapi-client (0.26.5) sha256=8d445a86343b28d4c9ece83cabb63aa7a1bf369f57264a7b34e0da87a29d043b
   highline (3.1.2) sha256=67cbd34d19f6ef11a7ee1d82ffab5d36dfd5b3be861f450fc1716c7125f4bb4a
@@ -234,7 +234,7 @@ CHECKSUMS
   require_all (2.0.0) sha256=68d7b944b0f1c9898a16f9f102b448897c06fd2781d30efec19cbcf6e2164e6a
   rest-client (2.1.0) sha256=35a6400bdb14fae28596618e312776c158f7ebbb0ccad752ff4fa142bf2747e3
   reverse_markdown (3.1.0) sha256=7fc569f3708a90ca3d6661e419d9d1233d57eef5a5b59eb1347c24e6a6b988a4
-  rexml (3.4.5) sha256=65533089925a7cdfd416ba865d44f5bb1d13e106a3d7f2551de678e7bcd3be24
+  rexml (3.4.6) sha256=258473526af7df4e357fab235c778de0eec86c8914ca6e3ea494a72295c48a10
   rinku (2.0.6) sha256=8b60670e3143f3db2b37efa262971ce3619ec23092045498ef9f077d82828d7d
   rspec (3.13.2) sha256=206284a08ad798e61f86d7ca3e376718d52c0bc944626b2349266f239f820587
   rspec-core (3.13.7) sha256=c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
