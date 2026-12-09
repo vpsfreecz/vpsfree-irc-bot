@@ -262,10 +262,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "0pvihy9i6fh2wa2zzkd68xnjy3njwlrwg54s38s3x4rz442n3g45";
+      sha256 = "11c17mfsm8k2f2ssw8nxhzgfziszyh80hns9l7gbgrblvqkrgfj0";
       type = "gem";
     };
-    version = "3.2026.1202";
+    version = "3.2026.1209";
   };
   mini_portile2 = {
     groups = ["default"];
@@ -376,10 +376,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "1wq1fqa52h90hynqcbwf35iydnv4fl03y4pvj0rii4qfx9npq2hw";
+      sha256 = "1hfifkv74qzzrq1m2baqhdk3wpblhs2dpcr19v918zi49npbzs1l";
       type = "gem";
     };
-    version = "2.1.0";
+    version = "2.2.0";
   };
   puma = {
     dependencies = ["nio4r"];
@@ -387,10 +387,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "04mrqi38hvxangxydwlanccd6n4vcbmhidh70g8mq18f7zprv1bi";
+      sha256 = "1plgkz6jsf9ilmlqayi2y732wwbg33n65gkc70zcmzmxidhs0v93";
       type = "gem";
     };
-    version = "8.1.4";
+    version = "8.2.0";
   };
   racc = {
     groups = ["default" "development"];
@@ -523,10 +523,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "044aqjaj59wllhz6xjhli5ncivp0imvmq8xbgwslxpzpd9977115";
+      sha256 = "060nyfw48r356h804l27l4idallm5qmjj0ayfa3f7ggnrh76ckxm";
       type = "gem";
     };
-    version = "3.4.6";
+    version = "3.4.7";
   };
   rinku = {
     groups = ["default"];
