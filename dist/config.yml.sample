@@ -89,3 +89,6 @@ archive_url: http://irc.example.com
 #              # other events and empty pushes, filter the event sender.
 #              # Unknown authors remain visible. All-ignored pushes produce
 #              # no channel message or log entry.
+#              # For each selected repository, skip pushes that only modify this file.
+#              ignore_pushes_modifying_only:
+#                  '*/*': flake.lock

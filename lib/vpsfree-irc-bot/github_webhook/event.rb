@@ -117,13 +117,17 @@ module VpsFree::Irc::Bot::GitHubWebHook
 
     include Helpers
 
-    attr_reader :id, :message, :author, :distinct
+    attr_reader :id, :message, :author, :distinct, :added, :removed, :modified
 
     def initialize(data)
-      extract(data, *%i[id message distinct])
+      extract(data, *%i[id message distinct added removed modified])
       @author = Author.new(
         data['author']['name'], data['author']['email'], data['author']['username']
       )
+    end
+
+    def modifies_only?(path)
+      added == [] && removed == [] && modified == [path]
     end
   end
 
@@ -179,10 +183,22 @@ module VpsFree::Irc::Bot::GitHubWebHook
     attr_reader :branch, :commits
 
     COUNT = 10
+    WEBHOOK_COMMIT_LIMIT = 2048
 
     def parse(data)
       @commits = data['commits'].map { |v| Commit.new(v) }
+      @size = data.fetch('size', commits.length)
       @branch = branch_from_ref
+    end
+
+    def modifies_only?(path)
+      return false unless ref.start_with?('refs/heads/') && created == false && deleted == false && forced == false
+
+      # GitHub can truncate the commit list at the webhook limit.
+      return false if commits.empty? || commits.length >= WEBHOOK_COMMIT_LIMIT
+      return false unless @size.is_a?(Integer) && @size == commits.length
+
+      commits.all? { |commit| commit.modifies_only?(path) }
     end
 
     def to_s

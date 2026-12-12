@@ -162,6 +162,55 @@ RSpec.describe VpsFree::Irc::Bot::GitHubWebHook::PushEvent do
     expect(push_event('commits' => []).announce?).to be(true)
   end
 
+  describe '#modifies_only?' do
+    let(:lock_commit) { commit.merge('added' => [], 'removed' => [], 'modified' => ['flake.lock']) }
+
+    it 'checks distinct and non-distinct commits and does not use distinct_size as the total' do
+      event = push_event(
+        'commits' => [lock_commit, lock_commit.merge('distinct' => false)], 'size' => 2, 'distinct_size' => 1
+      )
+
+      expect(event.modifies_only?('flake.lock')).to be(true)
+    end
+
+    [2047, 2048, 2049].each do |count|
+      it "handles #{count} supplied commits at the webhook limit" do
+        event = push_event('commits' => Array.new(count, lock_commit))
+
+        expect(event.modifies_only?('flake.lock')).to be(count < 2048)
+      end
+    end
+
+    [0, 2, nil, '1', 1.0].each do |size|
+      it "requires a matching integer size when supplied (#{size.inspect})" do
+        event = push_event('commits' => [lock_commit], 'size' => size)
+
+        expect(event.modifies_only?('flake.lock')).to be(false)
+      end
+    end
+
+    %w[added removed modified].each do |field|
+      it "requires an array for #{field}" do
+        [lock_commit.reject { |key| key == field }, lock_commit.merge(field => nil),
+         lock_commit.merge(field => 'flake.lock')].each do |incomplete_commit|
+          event = push_event('commits' => [incomplete_commit])
+
+          expect(event.modifies_only?('flake.lock')).to be(false)
+        end
+      end
+    end
+
+    %w[created deleted forced].each do |flag|
+      it "requires #{flag} to be explicitly false" do
+        [true, nil, 'false'].each do |value|
+          event = push_event('commits' => [lock_commit], flag => value)
+
+          expect(event.modifies_only?('flake.lock')).to be(false)
+        end
+      end
+    end
+  end
+
   def push_event(attrs = {})
     VpsFree::Irc::Bot::GitHubWebHook::Event.parse(
       'push',

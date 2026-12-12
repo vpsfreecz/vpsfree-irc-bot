@@ -34,6 +34,7 @@ import ../make-test.nix (
             "#vpsfree" = {
               repositories = [ "test/webhooks" ];
               ignored_users = [ "github-actions[bot]" ];
+              ignore_pushes_modifying_only."*/*" = "flake.lock";
             };
             "#vpsadminos" = [ "test/webhooks" ];
           };
@@ -61,9 +62,10 @@ import ../make-test.nix (
         }
       end
 
-      def commit(login, marker)
+      def commit(login, marker, modified: ['app.rb'])
         {
           'id' => 'b' * 40, 'message' => marker, 'distinct' => true,
+          'added' => [], 'removed' => [], 'modified' => modified,
           'author' => { 'name' => login == 'human' ? 'Human' : 'Automation',
                         'email' => "#{login}@users.noreply.github.com", 'username' => login }
         }
@@ -121,8 +123,13 @@ import ../make-test.nix (
       describe 'signed GitHub announcements' do
         it 'filters each channel independently and keeps IRC and archive output consistent' do
           post_webhook('push', push_payload(
+            'lock-only-range', sender: 'lock-updater',
+            commits: [commit('human', 'lock-only-subject', modified: ['flake.lock'])]
+          ))
+          post_webhook('push', push_payload(
             'mixed-range', sender: 'github-actions[bot]',
-            commits: [commit('github-actions[bot]', 'mixed-ignored'), commit('human', 'mixed-human')]
+            commits: [commit('github-actions[bot]', 'mixed-ignored'),
+                      commit('human', 'mixed-human', modified: ['flake.lock'])]
           ))
           post_webhook('push', push_payload(
             'all-ignored-range', sender: 'human', commits: [commit('github-actions[bot]', 'all-ignored-subject')]
@@ -156,7 +163,11 @@ import ../make-test.nix (
             'force-pushed master from aaaaaaaaa to bbbbbbbbb', 'Human: force-human', '[webhooks] 1 announced commit'
           )
           expect(filtered).not_to include('mixed-ignored', 'all-ignored', 'force-ignored', 'ignored-issue', 'invalid-')
-          expect(unfiltered).to include('mixed-ignored', 'mixed-human', 'all-ignored-subject', 'force-range', 'ignored-issue')
+          expect(filtered).not_to include('lock-updater', 'lock-only-subject', '/compare/lock-only-range')
+          expect(unfiltered).to include(
+            'mixed-ignored', 'mixed-human', 'all-ignored-subject', 'force-range', 'ignored-issue',
+            'lock-updater pushed 1 commit', 'Human: lock-only-subject', '/compare/lock-only-range'
+          )
           expect(unfiltered).not_to include('force-human', 'invalid-')
 
           CHANNELS.each do |channel|
@@ -170,8 +181,12 @@ import ../make-test.nix (
               if channel == '#vpsfree'
                 expect(log).to include('announced commit (1 ignored)', 'force-human')
                 expect(log).not_to include('mixed-ignored', 'all-ignored', 'force-ignored', 'ignored-issue')
+                expect(log).not_to include('lock-updater', 'lock-only-subject', '/compare/lock-only-range')
               else
-                expect(log).to include('mixed-ignored', 'all-ignored-subject', 'ignored-issue')
+                expect(log).to include(
+                  'mixed-ignored', 'all-ignored-subject', 'ignored-issue',
+                  'lock-updater pushed 1 commit', 'Human: lock-only-subject', '/compare/lock-only-range'
+                )
               end
             end
           end

@@ -61,7 +61,8 @@ off mode. Rolling back the bot can restore individual notification volume.
 
 Configure GitHub webhook routing under `github_webhook.channels`. Each channel
 accepts a list of repository full names or an object with `repositories`,
-`event_types`, `default_branch_only`, and `ignored_users`. See the
+`event_types`, `default_branch_only`, `ignored_users`, and
+`ignore_pushes_modifying_only`. See the
 [sample configuration](dist/config.yml.sample).
 
 `ignored_users` is optional and defaults to an empty list. For pushes with
@@ -81,6 +82,14 @@ For events without commits, including issues, pull requests, and eligible empty
 pushes, `ignored_users` filters the event sender. Filtering is independent for
 each channel. An absent or empty list preserves the existing announcement
 format and routing behavior.
+
+Set `ignore_pushes_modifying_only` to a map of case-sensitive Ruby glob patterns
+in `owner/name` form to exact file paths. Use `owner/*` to match one owner's
+repositories or `*/*` for every repository selected for the channel. The bot skips
+a branch push when every commit modified only the file named by one matching
+rule. It checks all commits before applying `ignored_users`. Pushes with other
+changes or incomplete commit or file lists follow the usual rules, as do force
+pushes and branch creation or deletion.
 
 ## Bundix
 
