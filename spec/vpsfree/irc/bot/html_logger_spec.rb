@@ -160,7 +160,7 @@ RSpec.describe VpsFree::Irc::Bot::HtmlLogger do
   end
 
   def waiting_for_lock?(worker)
-    worker.status == 'sleep' && worker.backtrace_locations&.any? { |location| location.label == 'synchronize' }
+    worker.status == 'sleep' && worker.backtrace_locations&.any? { |location| location.base_label == 'synchronize' }
   end
 
   def expect_marker(logger, marker)

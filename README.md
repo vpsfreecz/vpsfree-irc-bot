@@ -23,6 +23,8 @@ It installs bundled gems into `.gems`. Run checks from the shell with:
      bundle exec rspec
      bundle exec rubocop
 
+The development shell and the Nix package use Ruby 3.4.
+
 ## Security advisory notifications
 
 Configure `security_advisories.channels` to enable advisory polling from vpsAdmin.

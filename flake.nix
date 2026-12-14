@@ -30,7 +30,7 @@
         system:
         let
           pkgs = pkgsFor system;
-          ruby = pkgs.ruby_3_3;
+          ruby = pkgs.ruby_3_4;
           src = pkgs.lib.cleanSourceWith {
             src = ./.;
             filter =
@@ -103,7 +103,7 @@
         let
           pkgs = pkgsFor system;
 
-          ruby = pkgs.ruby_3_3;
+          ruby = pkgs.ruby_3_4;
         in
         {
           default = pkgs.mkShell {
@@ -141,6 +141,7 @@
 
               export BUNDLE_PATH="$GEM_HOME"
               export BUNDLE_GEMFILE="$PWD/Gemfile"
+              export BUNDLE_FORCE_RUBY_PLATFORM=true
 
               "$BUNDLE" config set build.nokogiri --use-system-libraries
 
