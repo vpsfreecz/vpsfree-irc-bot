@@ -119,10 +119,13 @@ committing; native dependencies need `NIX_ENFORCE_PURITY=0`.
 
 The `nixpkgs-update.yml` workflow uses a separately pinned confctl CI package to
 require commit ancestry preservation across the full changed lock graph.
-Rejected candidates and unavailable evidence stop publication. The workflow
-checks the final lock against its saved baseline after hooks and checks, then
-uses an ordinary non-force push. If the target branch advances, rerun from its
-new baseline instead of rebasing the old lock update.
+If the proposed revision is an ancestor of the current pin and the guard finds
+no other failure, the helper keeps the current lock and produces no commit.
+Divergence, other guard failures and unavailable ancestry evidence stop the
+update. Before its ordinary non-force push, the workflow runs a strict guard
+comparison between the original lock and the committed result. The comparison
+rejects a final lock that points to an earlier revision. If the target branch
+advances, rerun from its new baseline instead of rebasing the old lock update.
 
 For a local update, set `CONFCTL_FLAKE` to the immutable package reference in
 `.github/workflows/nixpkgs-update.yml`, then run
