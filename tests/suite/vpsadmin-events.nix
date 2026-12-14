@@ -363,10 +363,7 @@ import ../make-test.nix (
         irc.start
         irc.wait_until_succeeds("ip -4 addr show dev eth0 | grep -q '10\\.0\\.2\\.'")
         irc.wait_until_succeeds("ip -4 addr show dev eth1 | grep -q '${ircAddress}'")
-        irc.wait_until_succeeds(
-          "curl --silent --fail-with-body http://api.vpsadmin.test/ | grep -q 'API description'",
-          timeout: 120
-        )
+        services.wait_for_vpsadmin_api(machine: irc, timeout: 120)
         irc.wait_for_service('ngircd')
         irc.wait_for_service('vpsfree-irc-bot')
         irc.succeeds('systemctl restart vpsfree-irc-bot')
