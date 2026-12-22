@@ -107,10 +107,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "06315ss5q40233kalvl1hphah4ajvi8w1k63k4ag8fppls350mpr";
+      sha256 = "0ggnr8wsim1mccfpj78289pdalk2sljfwnlq0jx9d9z92ilymg4p";
       type = "gem";
     };
-    version = "2.3.0";
+    version = "2.3.1";
   };
   grinch = {
     groups = ["default"];
@@ -211,10 +211,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "015sjkdhjzl9zvxjfay95s2rbflzgcqgjxp174l6645iq6hy8jh0";
+      sha256 = "0nbpy5zjskqvrpqwbb3820607608kdv10k9qi55z84i0m179ify0";
       type = "gem";
     };
-    version = "3.3.1";
+    version = "3.3.2";
   };
   language_server-protocol = {
     groups = ["default" "development"];
@@ -523,10 +523,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "0p2mch9514j4m2vn67b0f8k5adwbjk52s3ydaxdlxs626s12wgfn";
+      sha256 = "1z64f52zhzik6n35f31lzmsacnx99nnaa9gks5p51rv7ys7ic0s4";
       type = "gem";
     };
-    version = "3.5.0";
+    version = "3.5.1";
   };
   rinku = {
     groups = ["default"];
