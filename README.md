@@ -118,13 +118,13 @@ committing; native dependencies need `NIX_ENFORCE_PURITY=0`.
 ## Automated flake updates
 
 The `nixpkgs-update.yml` workflow uses a separately pinned confctl CI package to
-require commit ancestry preservation across the full changed lock graph.
+check the ancestry of the resolved `nixpkgs` input only.
 If the proposed revision is an ancestor of the current pin and the guard finds
 no other failure, the helper keeps the current lock and produces no commit.
 Divergence, other guard failures and unavailable ancestry evidence stop the
 update. Before its ordinary non-force push, the workflow runs a strict guard
 comparison between the original lock and the committed result. The comparison
-rejects a final lock that points to an earlier revision. If the target branch
+rejects a final lock that moves `nixpkgs` backwards. If the target branch
 advances, rerun from its new baseline instead of rebasing the old lock update.
 
 For a local update, set `CONFCTL_FLAKE` to the immutable package reference in
@@ -135,4 +135,4 @@ The workflow saves confctl's Git mirrors in `~/.cache/confctl` even when an
 update is rejected. Every update checks ancestry, whether the cache was
 restored or freshly cloned.
 
-See the [shared guard contract](https://github.com/vpsfreecz/confctl/blob/404450cc62dbdf13a6ab99de7e9d7f4ba15332ad/docs/flake-inputs.md#guarded-automated-updates) for supported sources and failure behavior.
+See the [shared guard contract](https://github.com/vpsfreecz/confctl/blob/3684ea7746b3d5c930d6c2fad25336230b88be56/docs/flake-inputs.md#guarded-automated-updates) for supported sources and failure behavior.
