@@ -139,10 +139,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "0jmvyhjp2v3iq47la7w6psrxbprnbnmzz0hxxski3vzn356x7jv7";
+      sha256 = "1ib4ll931birx4x9rysi7nqdxfp9f5zzh5dkhpx7gmrnpjb1za45";
       type = "gem";
     };
-    version = "3.1.2";
+    version = "3.1.4";
   };
   htmlentities = {
     groups = ["default"];
@@ -470,10 +470,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "0fwarpnqm6b0vy4yx3mhrx12zi0v435d0ywm8q4z1rjp9y0lf18x";
+      sha256 = "0xn40ikx91cqk7975wyh5j76q7d5rgmq4rjjyiwxdj34n7cadrb0";
       type = "gem";
     };
-    version = "2.13.4";
+    version = "2.14.0";
   };
   reline = {
     dependencies = ["io-console"];
