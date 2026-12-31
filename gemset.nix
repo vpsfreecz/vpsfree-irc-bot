@@ -631,10 +631,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "14f0cxrdc5syginbn81iwc2g1ni42kbiwjg0ad74yqrh0g7pxqrv";
+      sha256 = "1asks7852dj9xjskm2fij8d4k116q5fcil9pczav273k7rx2iwcv";
       type = "gem";
     };
-    version = "3.11.0";
+    version = "3.12.0";
   };
   ruby-progressbar = {
     groups = ["default" "development"];
