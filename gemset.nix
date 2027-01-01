@@ -470,10 +470,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "1fyd9y5l4zd4w8ws3sp0yjf0v7p4qykkjx4y9bxx75plrqkwqxay";
+      sha256 = "02ql1qbbpwmfwqw9r859n0dsxxwwa35sn255snjdvv0k9cmqzf54";
       type = "gem";
     };
-    version = "2.14.1";
+    version = "2.14.2";
   };
   reline = {
     dependencies = ["io-console"];
